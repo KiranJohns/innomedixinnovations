@@ -18,7 +18,8 @@
 /* RESET */
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:95px}
-body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+html{overflow-x:hidden;max-width:100%;touch-action:pan-y pinch-zoom}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;overflow-x:clip;max-width:100%;position:relative}
 h1,h2,h3,h4{font-family:'Outfit',sans-serif}
 a{text-decoration:none;color:inherit}
 button,input,textarea,select{font:inherit}
@@ -49,7 +50,7 @@ img{max-width:100%;display:block}
 .menu-toggle span{display:block;width:25px;height:2px;margin:5px 0;background:var(--navy)}
 /* HERO */
 .hero{min-height:660px;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#f8fbff}
-.hero-photo{position:absolute;inset:0 0 0 30%;z-index:-3;background-image:url('assets/hero.png');background-size:cover;background-position:center}
+.hero-photo{position:absolute;inset:0 0 0 30%;z-index:-3;background-image:url('assets/hero.webp');background-size:cover;background-position:center}
 .hero-wash{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#fff 0%,#fff 24%,rgba(255,255,255,.93) 38%,rgba(255,255,255,.65) 52%,rgba(255,255,255,.05) 78%),linear-gradient(0deg,rgba(255,255,255,.85),transparent 35%)}
 .hero-inner{position:relative;z-index:2;padding:75px 0 170px}
 .hero-copy{max-width:650px}
@@ -529,15 +530,21 @@ img{max-width:100%;display:block}
 .wave-mobile .m-b{animation:mWaveB 9s ease-in-out infinite}
 @media (max-width:900px){
 .hero-photo{opacity:.85!important}
-.hero-copy>p{color:#000!important}
-.hero-wash{background:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.68) 55%,rgba(255,255,255,.45) 100%)!important}
+.hero-copy>p{color:#000!important;text-shadow:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.75)}
+.hero-wash{background:linear-gradient(180deg,rgba(255,255,255,.56) 0%,rgba(255,255,255,.477) 55%,rgba(255,255,255,.316) 100%)!important}
 }
 @media (max-width:700px){
 .hero-wave{height:110px!important}
 .hero-wave>svg:not(.wave-mobile){display:none}
 .hero-wave .wave-mobile{display:block}
 .hero-inner{padding-bottom:90px!important}
+.hero-photo{left:0!important;background-image:url('assets/hero-mobile.webp')!important;background-size:100% auto!important;background-repeat:no-repeat!important;background-position:center 58%!important}
 }
+
+/* Hero buttons: identical size */
+.hero-actions .btn{box-sizing:border-box;width:196px;height:48px;padding:0 16px;gap:10px}
+.hero-actions .btn-outline .play-icon{width:22px;height:22px;font-size:8px;flex:none}
+@media (max-width:560px){.hero-actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -545,7 +552,7 @@ img{max-width:100%;display:block}
 <header class="site-header" id="top">
 <div class="container nav-wrap">
 <a aria-label="INNOMEDIX homepage" class="brand" href="home.html">
-<img alt="INNOMEDIX INNOVATIONS" src="assets/logo.png"/>
+<img alt="INNOMEDIX INNOVATIONS" src="assets/logo.webp"/>
 </a>
 <button aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
 <nav aria-label="Main navigation" class="nav-links"><a class="active" href="home.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="services.html">Services</a><a href="values.html">Our Values</a><a href="team.html">Our Team</a><a href="contact.html">Contact</a></nav>
@@ -565,7 +572,7 @@ img{max-width:100%;display:block}
 <p>Reliable medical equipment, integrated solutions and expert support for better patient outcomes. We help healthcare providers access dependable technology and practical biomedical support.</p>
 <div class="hero-actions">
 <a class="btn btn-primary" href="#solutions">Explore Solutions <span>→</span></a>
-<a class="btn btn-outline" href="contact.html"><span class="play-icon">▶</span>Talk to an Expert</a>
+<a class="btn btn-outline" href="contact.html"><span class="play-icon"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></span>Talk to an Expert</a>
 </div>
 <div class="hero-trust">
 <div class="trust-avatars"><span>+</span><span>✦</span><span>✧</span></div>
@@ -630,7 +637,7 @@ Supporting smarter healthcare technology decisions
 <section class="section" id="about">
 <div class="container about-grid">
 <div class="about-visual reveal">
-<img alt="Modern hospital with advanced medical equipment" loading="lazy" src="assets/hero.png" style="object-position:34% center"/>
+<img alt="Modern hospital with advanced medical equipment" loading="lazy" src="assets/hero-original.webp" style="object-position:34% center"/>
 <div class="visual-badge">
 <span>✦</span>
 <div><strong>Healthcare Technology</strong><small>Equipment and technical solutions</small></div>
@@ -677,7 +684,7 @@ Supporting smarter healthcare technology decisions
 </div>
 </article>
 <article class="solution-card reveal">
-<div class="card-image"><img alt="Medical equipment circuit board and spare components" loading="lazy" src="assets/spare-parts.jpg"/></div>
+<div class="card-image"><img alt="Medical equipment circuit board and spare components" loading="lazy" src="assets/spare-parts.webp"/></div>
 <div class="card-content">
 <div class="card-icon">⚙</div>
 <h3>Spare Parts</h3>
@@ -713,7 +720,7 @@ Supporting smarter healthcare technology decisions
 <div class="container">
 <div class="footer-main">
 <div class="footer-brand">
-<a class="footer-logo" href="home.html"><img alt="INNOMEDIX INNOVATIONS" src="assets/logo.png"/></a>
+<a class="footer-logo" href="home.html"><img alt="INNOMEDIX INNOVATIONS" src="assets/logo.webp"/></a>
 <p>Innovations for the future of healthcare. Dependable medical technology and practical biomedical support.</p>
 </div>
 <div>
