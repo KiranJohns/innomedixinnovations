@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe4fd"/><stop offset="1" stop-color="#cdb8f0"/></linearGradient>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a32be0"/><stop offset="1" stop-color="#4b1aa6"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a7a"/><stop offset="1" stop-color="#1f1650"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3c0f2"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset="1" stop-color="#2b6bff"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c8a"/><stop offset="1" stop-color="#c2124f"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<style>[fill="url(#gl)"]{stroke:#a98ae0;stroke-width:2.5;stroke-linejoin:round}</style>
+<rect width="400" height="240" fill="url(#bg)"/>
+<circle cx="30" cy="30" r="70" fill="#fff" opacity=".35"/><circle cx="380" cy="220" r="90" fill="#fff" opacity=".3"/>
+<circle cx="200" cy="118" r="98" fill="url(#glow)" opacity=".4"/>
+<ellipse cx="200" cy="206" rx="104" ry="9" fill="#3b1a7a" opacity=".14"/>
+
+<path d="M192.9,102.2 L205.5,104.6 L205.5,119.4 L192.9,121.8 L190.5,129.3 L199.2,138.7 L190.6,150.6 L179.0,145.1 L172.6,149.8 L174.2,162.5 L160.1,167.1 L153.9,155.8 L146.1,155.8 L139.9,167.1 L125.8,162.5 L127.4,149.8 L121.0,145.1 L109.4,150.6 L100.8,138.7 L109.5,129.3 L107.1,121.8 L94.5,119.4 L94.5,104.6 L107.1,102.2 L109.5,94.7 L100.8,85.3 L109.4,73.4 L121.0,78.9 L127.4,74.2 L125.8,61.5 L139.9,56.9 L146.1,68.2 L153.9,68.2 L160.1,56.9 L174.2,61.5 L172.6,74.2 L179.0,78.9 L190.6,73.4 L199.2,85.3 L190.5,94.7z" fill="url(#gp)"/>
+<circle cx="150" cy="112" r="24" fill="url(#gl)"/><circle cx="150" cy="112" r="11" fill="url(#gp)"/>
+<rect x="198" y="106" width="96" height="62" rx="12" fill="url(#gd)"/>
+<rect x="294" y="124" width="10" height="26" rx="4" fill="#8a78b8"/>
+<rect x="206" y="114" width="80" height="46" rx="7" fill="url(#gl)"/>
+<rect x="212" y="120" width="20" height="34" rx="4" fill="#38e08a"/><rect x="236" y="120" width="20" height="34" rx="4" fill="#38e08a"/><rect x="260" y="120" width="20" height="34" rx="4" fill="#cdb4f0"/>
+<path d="M232 92l-10 22h14l-8 22 22-28h-14l8-16z" fill="#ffd54a" transform="translate(-4 -20) scale(.9)"/>
+<path d="M120 184c-10 14-30 10-34 24" fill="none" stroke="#6b4bb0" stroke-width="5" stroke-linecap="round"/><rect x="72" y="204" width="26" height="14" rx="4" fill="#6b4bb0" transform="rotate(-20 85 211)"/></svg>

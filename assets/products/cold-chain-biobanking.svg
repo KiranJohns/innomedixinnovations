@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe4fd"/><stop offset="1" stop-color="#cdb8f0"/></linearGradient>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a32be0"/><stop offset="1" stop-color="#4b1aa6"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a7a"/><stop offset="1" stop-color="#1f1650"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d3c0f2"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset="1" stop-color="#2b6bff"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5c8a"/><stop offset="1" stop-color="#c2124f"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<style>[fill="url(#gl)"]{stroke:#a98ae0;stroke-width:2.5;stroke-linejoin:round}</style>
+<rect width="400" height="240" fill="url(#bg)"/>
+<circle cx="30" cy="30" r="70" fill="#fff" opacity=".35"/><circle cx="380" cy="220" r="90" fill="#fff" opacity=".3"/>
+<circle cx="200" cy="118" r="98" fill="url(#glow)" opacity=".4"/>
+<ellipse cx="200" cy="206" rx="104" ry="9" fill="#3b1a7a" opacity=".14"/>
+
+<rect x="128" y="50" width="144" height="146" rx="14" fill="url(#gl)"/>
+<rect x="128" y="50" width="144" height="60" rx="14" fill="url(#gb)" opacity=".25"/>
+<rect x="128" y="108" width="144" height="5" fill="#b79be6"/>
+<rect x="254" y="68" width="6" height="30" rx="3" fill="#8a78b8"/><rect x="254" y="128" width="6" height="40" rx="3" fill="#8a78b8"/>
+<rect x="142" y="62" width="52" height="22" rx="6" fill="url(#gd)"/><text x="168" y="78" font-family="Arial" font-weight="700" font-size="13" fill="#5aa8ff" text-anchor="middle">-80°C</text>
+<g stroke="#2b6bff" stroke-width="5" stroke-linecap="round"><path d="M192 126v52M170 139l44 26M214 139l-44 26"/></g>
+<g stroke="#2b6bff" stroke-width="3" stroke-linecap="round"><path d="M184 130l8 6 8-6M184 174l8-6 8 6"/></g>
+<rect x="140" y="196" width="16" height="8" rx="3" fill="#4b1aa6"/><rect x="244" y="196" width="16" height="8" rx="3" fill="#4b1aa6"/>
+<g><rect x="296" y="120" width="16" height="50" rx="6" fill="url(#gl)"/><rect x="296" y="120" width="16" height="12" rx="5" fill="url(#gp)"/><rect x="296" y="148" width="16" height="22" rx="6" fill="url(#gb)"/><rect x="318" y="136" width="16" height="34" rx="6" fill="url(#gl)"/><rect x="318" y="136" width="16" height="10" rx="5" fill="url(#gp)"/><rect x="318" y="156" width="16" height="14" rx="6" fill="url(#gr)"/></g></svg>

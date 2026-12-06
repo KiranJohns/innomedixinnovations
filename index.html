@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="assets/logo-tab.png" rel="icon" type="image/png"/>
+<link href="assets/logo-tab.png" rel="apple-touch-icon"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#260746" name="theme-color"/>
+<meta content="INNOMEDIX INNOVATIONS - Medical equipment, consumables, spare parts and biomedical asset management solutions." name="description"/>
+<title>INNOMEDIX INNOVATIONS | Future Healthcare</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+/* BRAND COLORS */
+:root{--navy:#260746;--ink:#24143a;--purple:#8b20d1;--violet:#5720b5;--lavender:#c77aff;--light-purple:#f5edfc;--muted:#60677d;--light:#f8f6fc;--white:#fff}
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1200px,calc(100% - 56px));margin:auto}
+/* HEADER */
+.site-header{height:90px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);box-shadow:0 3px 24px rgba(30,10,70,.07);backdrop-filter:blur(14px)}
+.nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
+/* LOGO PLACEMENT */
+.brand{display:flex;align-items:center;flex-shrink:0;position:relative;padding-right:32px}
+.brand::after{content:"";position:absolute;right:0;top:50%;width:1px;height:38px;transform:translateY(-50%);background:linear-gradient(transparent,#d9cdea,transparent)}
+.brand img{height:68px;width:auto;max-width:260px;object-fit:contain;transition:height .3s ease,transform .3s ease}
+.brand:hover img{transform:scale(1.04)}
+.site-header.scrolled .brand img{height:54px}
+.nav-links{display:flex;align-items:center;gap:27px;margin:0 auto}
+.nav-links a{font-size:16px;font-weight:700;white-space:nowrap;position:relative;transition:color .2s}
+.nav-links a[href="#biosoftek"]{font-size:14.5px;letter-spacing:.3px}
+.nav-links a:hover,.nav-links a.active{color:var(--purple)}
+.nav-links a.active::after{content:"";position:absolute;height:3px;background:var(--purple);bottom:-12px;left:0;right:0;border-radius:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:none;border-radius:50px;padding:15px 27px;font-size:14px;font-weight:700;white-space:nowrap;transition:.25s}
+.btn-primary{color:#fff;background:linear-gradient(110deg,#a32be0,#6120b7)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(115,0,200,.25)}
+.btn-outline{color:var(--navy);border:1.5px solid var(--purple);background:#fff}
+.btn-outline:hover{background:var(--light-purple)}
+.nav-cta{padding:14px 23px}
+.menu-toggle{display:none;background:transparent;border:0;padding:10px}
+.menu-toggle span{display:block;width:25px;height:2px;margin:5px 0;background:var(--navy)}
+/* HERO */
+.hero{min-height:660px;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#f8fbff}
+.hero-photo{position:absolute;inset:0 0 0 30%;z-index:-3;background-image:url('assets/hero.png');background-size:cover;background-position:center}
+.hero-wash{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#fff 0%,#fff 24%,rgba(255,255,255,.93) 38%,rgba(255,255,255,.65) 52%,rgba(255,255,255,.05) 78%),linear-gradient(0deg,rgba(255,255,255,.85),transparent 35%)}
+.hero-inner{position:relative;z-index:2;padding:75px 0 170px}
+.hero-copy{max-width:650px}
+.eyebrow,.section-tag{display:flex;align-items:center;gap:10px;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 5px rgba(139,32,209,.13)}
+.hero h1{font-size:clamp(48px,5.7vw,80px);line-height:1.04;letter-spacing:-2.8px;font-weight:800;margin-bottom:25px}
+.hero h1 span,.section h2 em{color:var(--purple);font-style:normal}
+.accent-line{height:6px;width:110px;border-radius:10px;background:linear-gradient(90deg,#8b20d1,#d58aff);margin-bottom:27px}
+.hero-copy>p{max-width:525px;color:#52566e;font-size:18px;line-height:1.75;font-weight:500}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:30px 0}
+.play-icon{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--purple);border-radius:50%;color:var(--purple)}
+.hero-trust{display:flex;align-items:center;gap:12px;color:#5d627b;font-size:12px;font-weight:700}
+.trust-avatars{display:flex;padding-left:7px}
+.trust-avatars span{width:31px;height:31px;margin-left:-7px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#e7d9fb;color:var(--purple)}
+.trust-avatars span:nth-child(2){background:#f0e2ff}
+.trust-avatars span:nth-child(3){background:#d9c1f7}
+/* WAVES */
+.hero-wave{position:absolute;bottom:-1px;left:0;right:0;width:100%;height:290px;z-index:1;overflow:hidden;pointer-events:none}
+.hero-wave svg{display:block;width:100%;height:100%}
+/* QUICK LINKS */
+.quick-links{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0 35px;position:relative;z-index:2}
+.quick-item{display:flex;align-items:center;gap:13px;padding:12px 18px;border-right:1px solid #e2e1ec;font-weight:800;font-size:15px;transition:.2s}
+.quick-item:last-child{border:0}
+.quick-item:hover{color:var(--purple)}
+.quick-icon{height:57px;width:57px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;font-size:26px;color:var(--purple);background:#f0e3fc}
+.quick-item b{margin-left:auto;color:#b39fc9;font-size:19px}
+/* GENERAL SECTIONS */
+.section{padding:100px 0}
+.section h2,.contact-section h2{font-size:clamp(36px,3.6vw,52px);line-height:1.15;letter-spacing:-1.5px;margin-bottom:24px}
+.section p,.contact-section p{color:var(--muted);font-size:15px;line-height:1.8}
+.section-tag{margin-bottom:17px}
+.about-grid,.service-grid,.biosoftek-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+/* ABOUT */
+.about-visual{position:relative}
+.about-visual img{width:100%;height:460px;object-fit:cover;border-radius:25px}
+.visual-badge{position:absolute;right:-15px;bottom:25px;display:flex;gap:14px;align-items:center;padding:18px 23px;border-radius:16px;background:#fff;box-shadow:0 20px 60px rgba(16,19,67,.15)}
+.visual-badge>span{padding:10px;border-radius:13px;background:#eee1fb;color:var(--purple);font-size:26px}
+.visual-badge strong,.visual-badge small{display:block}
+.visual-badge small{color:var(--muted);margin-top:3px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:27px 0}
+.check-grid span{font-size:13px;font-weight:700}
+.check-grid span::first-letter{color:var(--purple)}
+.text-link{display:inline-flex;gap:12px;color:var(--purple);font-weight:800;border-bottom:2px solid var(--purple);padding-bottom:7px}
+/* SOLUTIONS */
+.solutions-section{background:var(--light)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:35px}
+.section-head h2{max-width:570px;margin-bottom:0}
+.section-head>p{max-width:370px}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.solution-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px rgba(28,28,75,.06);transition:transform .25s,box-shadow .25s}
+.solution-card:hover{transform:translateY(-8px);box-shadow:0 18px 45px rgba(21,21,71,.12)}
+.card-image{height:215px;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.solution-card:hover .card-image img{transform:scale(1.06)}
+.card-content{padding:28px;position:relative}
+.card-icon{width:48px;height:48px;border-radius:12px;background:#f0e1ff;color:var(--purple);display:grid;place-items:center;font-size:25px;margin-top:-52px;margin-bottom:21px;position:relative;border:4px solid #fff;box-sizing:content-box}
+.card-content h3{font-size:22px;margin-bottom:12px}
+.card-content p{font-size:14px;min-height:80px}
+.card-content a{font-weight:800;font-size:13px;color:var(--purple)}
+/* SERVICES */
+.services-section{background:linear-gradient(125deg,#260746,#4b167e 62%,#7623bd);color:#fff;position:relative;overflow:hidden}
+.services-section::after{content:"";position:absolute;top:0;right:0;bottom:0;width:58%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 21v14M21 28h14' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");background-size:56px 56px;opacity:.07;-webkit-mask-image:linear-gradient(to left,#000 5%,transparent 95%);mask-image:linear-gradient(to left,#000 5%,transparent 95%)}
+.services-section>.container{position:relative;z-index:1}
+.services-section h2,.contact-section h2{color:#fff}
+.services-section h2 em{color:#d98aff}
+.services-section p,.contact-section p{color:#d5d0e9}
+.section-tag.light{color:#d79aff}
+.btn-white{background:#fff;color:#5b08af;margin-top:16px}
+.service-list>div{display:flex;gap:23px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.service-list>div:last-child{border:0}
+.service-list>div>span{color:#d17aff;font-family:Outfit;font-weight:800;font-size:25px}
+.service-list h3{font-size:21px;margin-bottom:6px}
+.service-list p{font-size:14px;margin-bottom:0}
+/* BIOSOFTEK */
+.biosoftek-art{min-height:420px;background:radial-gradient(circle at 48% 48%,#ead8ff,#f5f4ff 56%,#fff 75%);display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{position:absolute;border:1px dashed #bca6e5;border-radius:50%;width:370px;height:370px}
+.orbit-two{width:290px;height:290px}
+.dashboard{width:min(390px,90%);background:#21113d;border-radius:17px;padding:20px;color:#fff;transform:perspective(800px) rotateY(-10deg) rotateX(5deg);box-shadow:20px 30px 50px rgba(22,14,92,.3);z-index:2}
+.dash-top{display:flex;justify-content:space-between;font-size:12px;color:#d8b9ff;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.15)}
+.dash-body{padding:16px 3px}
+.dash-title{font-weight:800}
+.dash-title small{display:block;color:#a3a8ce;font-size:10px;margin-top:5px}
+.dash-stats{display:flex;gap:9px;margin-top:20px}
+.dash-stats div{background:#33234e;border:1px solid #51406d;border-radius:9px;padding:12px;flex:1}
+.dash-stats small{display:block;font-size:9px;color:#c9bddc}
+.dash-stats strong{font-size:25px;color:#d18aff}
+.bars{height:110px;display:flex;align-items:end;gap:13px;padding:15px 12px 0;margin-top:16px;background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:100% 25px}
+.bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(#d18aff,#6120b7)}
+.ai-chip{position:absolute;right:8%;top:7%;background:linear-gradient(140deg,#a32be0,#5500bf);color:#fff;padding:21px;border:5px solid #fff;box-shadow:0 10px 30px rgba(117,0,196,.3);border-radius:20px;font-size:23px;font-weight:800;z-index:3}
+.bio-wordmark{font-family:Outfit;font-size:30px;font-weight:800;color:#a34a13;margin-bottom:14px}
+.bio-pills{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}
+.bio-pills span{background:#f4e8ff;color:#6f19a6;padding:10px 13px;border-radius:30px;font-size:12px;font-weight:800}
+/* VALUES */
+.values-section{background:var(--light)}
+.center-head{text-align:center;max-width:650px;margin:0 auto 45px}
+.center-head .section-tag{justify-content:center}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.value-card{background:#fff;border:1px solid #eeeaf6;border-radius:18px;padding:28px 23px}
+.value-card>span{width:53px;height:53px;display:grid;place-items:center;background:#f0e3fd;color:#8c00d5;border-radius:14px;font-size:29px;margin-bottom:21px}
+.value-card h3{font-size:20px;margin-bottom:12px}
+.value-card p{font-size:13px;margin-bottom:0}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.mission-card{background:linear-gradient(125deg,#fff,#f5ecff);border:1px solid #eadcf7;padding:34px;border-radius:19px}
+.mission-card>span{color:var(--purple);font-weight:800;letter-spacing:2px;font-size:11px}
+.mission-card h3{font-size:25px;margin:15px 0}
+.mission-card p{font-size:14px;margin-bottom:0}
+/* CONTACT */
+.contact-section{padding:100px 0;background:linear-gradient(120deg,#260746,#4b167e)}
+.contact-grid{gap:70px}
+.contact-copy h2{font-size:clamp(37px,4vw,56px)}
+.contact-note{display:flex;gap:15px;color:#fff;margin-top:35px;align-items:center}
+.contact-note>span{font-size:25px;background:rgba(255,255,255,.14);padding:14px;border-radius:13px}
+.contact-note small{display:block;color:#d3c5e8;margin-top:5px}
+.contact-form{background:#fff;padding:35px;border-radius:24px;box-shadow:0 24px 60px rgba(9,6,33,.2)}
+.contact-form h3{font-size:27px;margin-bottom:8px}
+.contact-form>p{color:var(--muted);font-size:13px;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.contact-form label{display:block;font-weight:800;font-size:12px;margin-bottom:16px}
+.contact-form input,.contact-form select,.contact-form textarea{display:block;width:100%;border:1px solid #e1e2ee;border-radius:9px;padding:13px 12px;margin-top:8px;outline:none;color:var(--ink);background:#fff;font-weight:500;font-size:13px}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,32,209,.12)}
+.contact-form textarea{resize:vertical}
+.contact-form .btn{width:100%}
+.form-help{display:block;color:#777a8d;font-size:11px;line-height:1.6;margin-top:14px}
+/* FOOTER */
+.footer{background:#18072e;color:#fff;padding:60px 0 20px}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:35px}
+.footer-logo{display:inline-block;background:#fff;padding:12px 18px;border-radius:14px;margin-bottom:18px}
+.footer-logo img{height:62.6px;width:auto}
+.footer-brand p{font-size:13px;line-height:1.8;max-width:310px;color:#adb0cb}
+.footer h4{margin:12px 0 20px;font-size:16px}
+.footer-main>div:not(:first-child) a{display:block;color:#aeb1cb;font-size:13px;margin-bottom:13px}
+.footer a:hover{color:#d586ff}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;font-size:12px;color:#aeb1cb}
+/* BACK TO TOP */
+.back-top{position:fixed;right:24px;bottom:24px;width:43px;height:43px;border:0;border-radius:50%;background:linear-gradient(130deg,#b300e8,#5700c6);color:#fff;font-size:23px;z-index:20;box-shadow:0 8px 25px rgba(106,0,169,.3);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s}
+.back-top.visible{opacity:1;transform:none;pointer-events:auto}
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* =========================================
+   EXTRA ANIMATIONS
+========================================= */
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>:nth-child(1){animation-delay:.10s}
+.hero-copy>:nth-child(2){animation-delay:.25s}
+.hero-copy>:nth-child(3){animation-delay:.40s}
+.hero-copy>:nth-child(4){animation-delay:.55s}
+.hero-copy>:nth-child(5){animation-delay:.70s}
+.hero-copy>:nth-child(6){animation-delay:.85s}
+
+@keyframes growLine{from{width:0}to{width:110px}}
+.accent-line{animation:growLine .9s .45s cubic-bezier(.2,.7,.2,1) both}
+
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-photo{animation:slowZoom 18s ease-in-out infinite alternate}
+
+.hero h1 span{background:linear-gradient(100deg,#080C3B 20%,#d58aff 50%,#8b20d1 80%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(139,32,209,.45)}100%{box-shadow:0 0 0 12px rgba(139,32,209,0)}}
+.pulse-dot{animation:pulseRing 1.8s ease-out infinite}
+
+@keyframes waveDriftA{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes waveDriftB{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.wave-a{animation:waveDriftA 7s ease-in-out infinite}
+.wave-b{animation:waveDriftB 9s ease-in-out infinite}
+
+.btn span{transition:transform .25s}
+.btn:hover span{transform:translateX(5px)}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.btn-primary:hover::after{left:130%;transition:left .7s ease}
+
+.quick-icon{transition:transform .3s,background .3s,color .3s}
+.quick-item:hover .quick-icon{transform:translateY(-5px) scale(1.08);background:var(--purple);color:#fff}
+.quick-item b{transition:transform .25s}
+.quick-item:hover b{transform:translateX(5px)}
+
+.card-icon{transition:transform .3s}
+.solution-card:hover .card-icon{transform:rotate(-8deg) scale(1.1)}
+.value-card{transition:transform .3s,box-shadow .3s,border-color .3s}
+.value-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(60,20,110,.12);border-color:#d9b8f5}
+
+.reveal{transition-delay:var(--d,0s)}
+.solution-card.is-visible{transition:transform .25s,box-shadow .25s}
+
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes spin{to{rotate:360deg}}
+.dashboard{animation:floaty 6s ease-in-out infinite}
+.ai-chip{animation:floaty 4.5s ease-in-out infinite reverse}
+.orbit{animation:spin 40s linear infinite}
+.orbit-two{animation-duration:28s;animation-direction:reverse}
+
+.bars i{transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.biosoftek-art.is-visible .bars i{transform:scaleY(1)}
+.bars i:nth-child(2){transition-delay:.1s}
+.bars i:nth-child(3){transition-delay:.2s}
+.bars i:nth-child(4){transition-delay:.3s}
+.bars i:nth-child(5){transition-delay:.4s}
+.bars i:nth-child(6){transition-delay:.5s}
+
+.services-section::after{animation:plusDrift 14s linear infinite}
+@keyframes plusDrift{to{background-position:56px 56px}}
+
+.site-header{transition:height .3s,box-shadow .3s}
+.site-header.scrolled{height:74px;box-shadow:0 6px 30px rgba(30,10,70,.12)}
+
+/* =========================================
+   CONSTANT LOOP ANIMATIONS
+========================================= */
+/* Hero: rising particles + drifting crosses (made by JS) */
+.particles{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+/* .particles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle,rgba(199,122,255,.55),rgba(139,32,209,.12));animation:rise linear infinite} */
+.particles b{position:absolute;color:rgba(32, 50, 209, 0.18);font-weight:800;animation:drift ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-760px) scale(1.2);opacity:0}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(22px,-30px) rotate(180deg)}}
+
+/* Hero: ECG heartbeat line drawing in a loop */
+.ecg{position:absolute;right:4%;top:22%;width:min(520px,45%);z-index:-1;pointer-events:none;opacity:.55}
+.ecg path{fill:none;stroke:#2035d1;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ecgDraw 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(139,32,209,.5))}
+@keyframes ecgDraw{0%{stroke-dashoffset:420}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+
+/* Waves also sway sideways */
+.wave-a{animation:waveDriftA 7s ease-in-out infinite,waveSway 11s ease-in-out infinite}
+.wave-b{animation:waveDriftB 9s ease-in-out infinite,waveSway 13s ease-in-out infinite reverse}
+@keyframes waveSway{0%,100%{translate:-18px 0}50%{translate:18px 0}}
+
+/* Icons bob gently, staggered */
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.quick-icon{animation:bob 3.4s ease-in-out infinite}
+.quick-item:nth-child(2) .quick-icon{animation-delay:.4s}
+.quick-item:nth-child(3) .quick-icon{animation-delay:.8s}
+.quick-item:nth-child(4) .quick-icon{animation-delay:1.2s}
+.value-card>span{animation:bob 4s ease-in-out infinite}
+.value-card:nth-child(2)>span{animation-delay:.5s}
+.value-card:nth-child(3)>span{animation-delay:1s}
+.value-card:nth-child(4)>span{animation-delay:1.5s}
+.visual-badge{animation:bob 5s ease-in-out infinite}
+.play-icon{animation:pulseRing 2s ease-out infinite}
+
+/* Glowing pulses */
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(139,32,209,.4)}50%{box-shadow:0 0 0 14px rgba(139,32,209,0)}}
+/* Get a Quote button: no animation at all */
+.nav-cta{animation:none}
+.nav-cta::after{display:none}
+.nav-cta:hover{transform:none;box-shadow:none}
+.nav-cta:hover span{transform:none}
+.ai-chip{animation:floaty 4.5s ease-in-out infinite reverse,glowPulse 2.6s ease-in-out infinite}
+
+/* Dashboard bars keep breathing after they grow in */
+@keyframes barBreath{0%,100%{scale:1 1}50%{scale:1 .72}}
+.bars i{animation:barBreath 3s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.3s}
+.bars i:nth-child(3){animation-delay:.6s}
+.bars i:nth-child(4){animation-delay:.9s}
+.bars i:nth-child(5){animation-delay:1.2s}
+.bars i:nth-child(6){animation-delay:1.5s}
+
+/* Slowly shifting gradient backgrounds */
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.services-section{background-size:220% 220%;animation:gradShift 14s ease-in-out infinite}
+.contact-section{background-size:200% 200%;animation:gradShift 12s ease-in-out infinite}
+.btn-white{animation:glowPulse 3s ease-in-out infinite}
+
+/* RESPONSIVE - TABLET */
+@media (max-width:1120px){
+.nav-wrap{gap:18px}
+.brand{padding-right:20px}
+.brand img{height:58px;width:auto}
+.nav-links{gap:15px}
+.nav-links a{font-size:14px}
+.nav-links a[href="#biosoftek"]{font-size:13px}
+.nav-cta{padding:12px 16px}
+.about-grid,.service-grid,.biosoftek-grid,.contact-grid{gap:45px}
+}
+/* RESPONSIVE - MOBILE NAV */
+@media (max-width:850px){
+.site-header,.site-header.scrolled{height:76px}
+.brand{padding-right:0}
+.brand::after{display:none}
+.brand img,.site-header.scrolled .brand img{height:50px;width:auto}
+.nav-links{margin:0}
+.menu-toggle{display:block;margin-left:auto}
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 28px 26px;box-shadow:0 15px 20px rgba(11,11,64,.1);flex-direction:column;align-items:stretch;gap:0}
+.nav-links.open{display:flex}
+.nav-links a{font-size:17px;padding:12px}
+.nav-links a[href="#biosoftek"]{font-size:15.5px}
+.nav-links a.active::after{display:none}
+.nav-cta{display:none}
+.hero{min-height:610px}
+.hero-photo{left:10%;opacity:.55}
+.hero-wash{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 45%,rgba(255,255,255,.65) 100%)}
+.quick-links{grid-template-columns:repeat(2,1fr)}
+.quick-item:nth-child(2){border-right:0}
+.quick-item{padding:16px}
+.about-grid,.biosoftek-grid,.service-grid,.contact-grid{grid-template-columns:1fr}
+.about-visual img{height:380px}
+.section-head{display:block}
+.section-head>p{max-width:600px;margin-top:20px}
+.solution-grid{grid-template-columns:repeat(2,1fr)}
+.values-grid{grid-template-columns:repeat(2,1fr)}
+.footer-main{grid-template-columns:repeat(2,1fr)}
+.biosoftek-art{order:2}
+}
+/* RESPONSIVE - SMALL MOBILE */
+@media (max-width:560px){
+.container{width:min(100% - 36px,1200px)}
+.brand img,.site-header.scrolled .brand img{height:46px;width:auto}
+.hero{min-height:690px}
+.hero-inner{padding:65px 0 120px}
+.hero h1{font-size:48px;letter-spacing:-1.8px}
+.hero-copy>p{font-size:16px}
+.hero-photo{left:0;opacity:.28}
+.hero-actions{align-items:stretch}
+.hero-actions .btn{width:100%}
+.hero-wave{height:190px}
+.quick-links{padding-top:8px}
+.quick-item{padding:14px 5px;gap:8px;font-size:12px}
+.quick-icon{height:42px;width:42px;font-size:22px}
+.quick-item b{display:none}
+.section{padding:72px 0}
+.section h2,.contact-section h2{font-size:36px}
+.about-visual img{height:300px}
+.visual-badge{right:5px;bottom:12px;padding:12px}
+.solution-grid,.values-grid,.mission-grid{grid-template-columns:1fr}
+.card-content p{min-height:0}
+.form-row{grid-template-columns:1fr;gap:0}
+.contact-section{padding:70px 0}
+.contact-form{padding:24px}
+.footer-main{grid-template-columns:1fr 1fr;gap:20px}
+.footer-brand{grid-column:1/-1}
+.footer-bottom{flex-direction:column}
+.dashboard{transform:none}
+.ai-chip{right:0}
+.orbit{max-width:95%}
+}
+/* REDUCED MOTION (keep last) */
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+.reveal{opacity:1;transform:none}
+.bars i{transform:none}
+.particles,.ecg{display:none}
+}
+
+/* ===================== SHARED PAGE BLOCKS ===================== */
+.sec{padding:88px 0}
+.sec.alt{background:var(--light)}
+.sec h2{font-size:clamp(32px,3.2vw,46px);line-height:1.15;letter-spacing:-1.3px;margin-bottom:20px}
+.sec h2 em{color:var(--purple);font-style:normal}
+.sec p{color:var(--muted);font-size:15px;line-height:1.8}
+.sec p+p{margin-top:14px}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+.split.even{grid-template-columns:1fr 1fr;align-items:stretch}
+.sticky{position:sticky;top:120px}
+.fine{font-size:13px!important;color:#777a8d!important;margin-top:18px}
+.sec-head{max-width:640px;margin:0 auto 12px;text-align:center}
+.sec-head .section-tag{justify-content:center}
+
+/* values */
+.val-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.val-item{background:#fff;border:1px solid #eeeaf6;border-radius:16px;padding:24px 24px 26px;transition:border-color .25s,box-shadow .25s}
+.val-item:hover{border-color:#d9b8f5;box-shadow:0 14px 34px rgba(60,20,110,.09)}
+.val-item>span,.exp-item>span{display:grid;place-items:center;background:#f0e3fd;color:#8c00d5;border-radius:12px}
+.val-item>span{width:44px;height:44px;font-size:22px;margin-bottom:16px}
+.val-item h3{font-size:18px;margin-bottom:8px}
+.val-item p{font-size:14px;margin:0}
+
+/* mission / vision */
+.mv{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;border:1px solid #eadcf7}
+.mv>article{padding:54px 50px}
+.mv .mission{background:linear-gradient(125deg,#260746,#4b167e 70%);color:#fff}
+.mv .vision{background:linear-gradient(135deg,#f5ecff,#fff)}
+.mv small{display:block;font-weight:800;letter-spacing:2px;font-size:11px;margin-bottom:16px;color:var(--purple)}
+.mv .mission small{color:#d79aff}
+.mv h3{font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-.6px;margin-bottom:14px}
+.mv p{font-size:15px;line-height:1.8;color:var(--muted);margin:0}
+.mv .mission p{color:#d5d0e9}
+
+/* principles: open grid with hairlines */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-top:1px solid #e6dff2;border-left:1px solid #e6dff2}
+.principles>div{padding:30px 28px 34px;border-right:1px solid #e6dff2;border-bottom:1px solid #e6dff2}
+.principles>div>span{display:block;color:var(--purple);font-size:24px;margin-bottom:14px}
+.principles h3{font-size:19px;margin-bottom:8px}
+.principles p{font-size:14px;margin:0}
+
+/* quality policy list */
+.qp-list{list-style:none}
+.qp-list li{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid #e6dff2}
+.qp-list li:first-child{border-top:1px solid #e6dff2}
+.qp-list b{flex-shrink:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#f0e3fd;color:var(--purple);font-size:14px}
+.qp-list strong{display:block;font-family:Outfit,sans-serif;font-size:16px;margin-bottom:3px}
+.qp-list span{color:var(--muted);font-size:14px;line-height:1.7}
+
+/* closing promise band */
+.promise{background:linear-gradient(120deg,#260746,#4b167e);color:#fff;text-align:center;padding:90px 0}
+.promise .section-tag{justify-content:center;color:#d79aff}
+.promise h2{color:#fff;font-size:clamp(30px,3.4vw,46px);line-height:1.25;letter-spacing:-1px;max-width:860px;margin:0 auto 24px}
+.promise h2 em{color:#d98aff;font-style:normal}
+.promise p{color:#d5d0e9;max-width:700px;margin:0 auto 14px;font-size:17px;line-height:1.8}
+.promise p.sign{color:#fff;font-weight:700;margin-top:26px}
+.promise .btn{margin-top:22px}
+.tagline{display:block;margin-top:34px;font-family:Outfit,sans-serif;font-weight:700;font-size:18px;color:#d98aff;letter-spacing:.2px}
+
+/* team */
+.exp-list{display:grid;gap:14px}
+.exp-item{display:grid;grid-template-columns:52px 1fr;gap:20px;align-items:start;background:#fff;border:1px solid #eeeaf6;border-radius:16px;padding:24px}
+.exp-item>span{width:52px;height:52px;font-size:24px}
+.exp-item h3{font-size:18px;margin-bottom:6px}
+.exp-item p{font-size:14px;margin:0}
+.panel-dark{background:linear-gradient(125deg,#260746,#4b167e 70%);color:#fff;border-radius:24px;padding:46px 44px;display:flex;flex-direction:column;justify-content:center}
+.panel-dark small{display:block;font-weight:800;letter-spacing:2px;font-size:11px;color:#d79aff;margin-bottom:16px}
+.panel-dark h3{font-size:clamp(24px,2.4vw,31px);line-height:1.2;letter-spacing:-.6px;margin-bottom:14px}
+.panel-dark p{color:#d5d0e9;margin:0}
+
+/* contact page */
+.contact-layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 40px}
+.topics button{border:1.5px solid #dcc9f2;background:#fff;color:var(--navy);font-weight:700;font-size:13px;padding:10px 16px;border-radius:30px;transition:.2s}
+.topics button:hover,.topics button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+.topics button:focus-visible,.contact-form :focus-visible{outline:3px solid rgba(139,32,209,.45);outline-offset:2px}
+.steps{list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 26px 54px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#f0e3fd;color:var(--purple);font-family:Outfit,sans-serif;font-weight:800;display:grid;place-items:center}
+.steps li::after{content:"";position:absolute;left:17px;top:42px;bottom:6px;width:2px;background:#e3d3f5}
+.steps li:last-child{padding-bottom:0}
+.steps li:last-child::after{display:none}
+.steps strong{display:block;font-family:Outfit,sans-serif;font-size:17px;margin-bottom:3px}
+.steps span{color:var(--muted);font-size:14px;line-height:1.7}
+.detail-card{background:#fff;border:1px solid #eadcf7;border-radius:18px;padding:8px 24px;margin-top:36px}
+.detail-card[hidden]{display:none}
+.detail-card div{padding:16px 0;border-bottom:1px solid #eee6f8}
+.detail-card div:last-child{border:0}
+.detail-card small{display:block;color:#777a8d;font-size:12px;font-weight:700;margin-bottom:3px}
+.detail-card a,.detail-card span{font-weight:700;color:var(--navy);font-size:15px}
+.detail-card a:hover{color:var(--purple)}
+.sec.alt .contact-form{border:1px solid #eadcf7;box-shadow:0 22px 55px rgba(60,20,110,.10)}
+.contact-form .form-help{min-height:18px}
+
+/* international reach (home + services) */
+.commit{background:linear-gradient(125deg,#260746,#4b167e 62%,#7623bd);color:#fff;padding:96px 0}
+.commit h2{color:#fff}
+.commit h2 em{color:#d98aff;font-style:normal}
+.commit p{color:#d5d0e9}
+.commit .btn-white{margin-top:22px;animation:none}
+.reach-label{display:block;font-size:13px;font-weight:700;color:#cdbbe6;line-height:1.6;margin-bottom:6px;max-width:420px}
+.reach>div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.reach strong{font-family:Outfit,sans-serif;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.5px;font-weight:700}
+.reach i{font-style:normal;color:#d98aff;font-size:20px}
+.on-light .reach-label{color:var(--muted)}
+.on-light .reach>div{border-color:#e3d3f5}
+.on-light .reach strong{color:var(--navy)}
+.on-light .reach i{color:var(--purple)}
+
+@media (max-width:1120px){.principles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:850px){
+.sec{padding:64px 0}
+.split,.split.even,.contact-layout{grid-template-columns:1fr;gap:36px}
+.sticky{position:static}
+.mv{grid-template-columns:1fr}
+.mv>article{padding:40px 30px}
+.panel-dark{padding:36px 28px}
+}
+@media (max-width:560px){
+.val-grid,.principles{grid-template-columns:1fr}
+.exp-item{grid-template-columns:44px 1fr;gap:14px;padding:20px}
+.exp-item>span{width:44px;height:44px;font-size:21px}
+.commit{padding:70px 0}
+}
+
+/* Mobile hero: lighter wash so the photo shows, smooth gentle wave */
+.hero-wave .wave-mobile{display:none}
+@keyframes mWaveA{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mWaveB{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.wave-mobile .m-a{animation:mWaveA 7s ease-in-out infinite}
+.wave-mobile .m-b{animation:mWaveB 9s ease-in-out infinite}
+@media (max-width:900px){
+.hero-photo{opacity:.85!important}
+.hero-copy>p{color:#000!important}
+.hero-wash{background:linear-gradient(180deg,rgba(255,255,255,.8) 0%,rgba(255,255,255,.68) 55%,rgba(255,255,255,.45) 100%)!important}
+}
+@media (max-width:700px){
+.hero-wave{height:110px!important}
+.hero-wave>svg:not(.wave-mobile){display:none}
+.hero-wave .wave-mobile{display:block}
+.hero-inner{padding-bottom:90px!important}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main"></a>
+<header class="site-header" id="top">
+<div class="container nav-wrap">
+<a aria-label="INNOMEDIX homepage" class="brand" href="home.html">
+<img alt="INNOMEDIX INNOVATIONS" src="assets/logo.png"/>
+</a>
+<button aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
+<nav aria-label="Main navigation" class="nav-links"><a class="active" href="home.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="services.html">Services</a><a href="values.html">Our Values</a><a href="team.html">Our Team</a><a href="contact.html">Contact</a></nav>
+<a class="btn btn-primary nav-cta" href="contact.html">Get a Quote <span>→</span></a>
+</div>
+</header>
+<main id="main">
+<!-- HERO -->
+<section class="hero">
+<div class="hero-photo"></div>
+<div class="hero-wash"></div>
+<div class="container hero-inner">
+<div class="hero-copy">
+<div class="eyebrow"><span class="pulse-dot"></span>INNOMEDIX INNOVATIONS</div>
+<h1>Innovations for <span>Future Healthcare</span></h1>
+<div class="accent-line"></div>
+<p>Reliable medical equipment, integrated solutions and expert support for better patient outcomes. We help healthcare providers access dependable technology and practical biomedical support.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#solutions">Explore Solutions <span>→</span></a>
+<a class="btn btn-outline" href="contact.html"><span class="play-icon">▶</span>Talk to an Expert</a>
+</div>
+<div class="hero-trust">
+<div class="trust-avatars"><span>+</span><span>✦</span><span>✧</span></div>
+Supporting smarter healthcare technology decisions
+</div>
+</div>
+</div>
+<!-- PURPLE WAVES -->
+<div aria-hidden="true" class="hero-wave">
+<svg preserveaspectratio="none" viewbox="0 0 1440 220" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="wavePurpleMain" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#f1ddff"></stop><stop offset=".28" stop-color="#b45bea"></stop><stop offset=".58" stop-color="#7620c7"></stop><stop offset=".82" stop-color="#c77aff"></stop><stop offset="1" stop-color="#6b20c7"></stop>
+</lineargradient>
+<lineargradient id="wavePurpleLight" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#fbf4ff" stop-opacity=".98"></stop><stop offset=".55" stop-color="#d9a8ff" stop-opacity=".82"></stop><stop offset="1" stop-color="#8b20d1" stop-opacity=".03"></stop>
+</lineargradient>
+<lineargradient id="wavePurpleDeep" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#7620c7" stop-opacity=".04"></stop><stop offset=".3" stop-color="#a12be0" stop-opacity=".88"></stop><stop offset=".65" stop-color="#6b20c7" stop-opacity=".78"></stop><stop offset="1" stop-color="#bd70ff" stop-opacity=".08"></stop>
+</lineargradient>
+<filter height="300%" id="waveGlow" width="140%" x="-20%" y="-100%"><fegaussianblur stddeviation="7"></fegaussianblur></filter>
+</defs>
+<!-- Soft purple glow -->
+<path d="M0 86 C125 178 245 194 365 158 C485 122 575 48 710 68 C835 87 925 170 1055 160 C1190 150 1305 66 1440 4 L1440 220 L0 220 Z" fill="#b45cff" filter="url(#waveGlow)" opacity=".22"></path>
+<!-- Rear lavender wave -->
+<path class="wave-a" d="M0 72 C115 142 225 182 350 150 C480 116 575 42 710 60 C840 77 930 158 1065 150 C1200 142 1320 58 1440 0 L1440 220 L0 220 Z" fill="url(#wavePurpleLight)" opacity=".9"></path>
+<!-- Main purple wave -->
+<path d="M0 106 C110 184 220 204 350 172 C475 140 565 68 700 78 C830 88 925 164 1055 162 C1195 160 1320 78 1440 18 L1440 220 L0 220 Z" fill="url(#wavePurpleMain)" opacity=".88"></path>
+<!-- Bright upper highlight -->
+<path d="M0 102 C110 176 225 196 350 164 C478 130 570 58 705 68 C835 78 930 154 1060 152 C1200 150 1325 68 1440 9" fill="none" opacity=".95" stroke="#f8edff" stroke-width="7"></path>
+<!-- Deep violet ribbon -->
+<path class="wave-b" d="M0 136 C120 198 238 208 365 180 C490 152 585 96 710 104 C840 112 935 178 1065 178 C1205 178 1330 106 1440 50 L1440 220 L0 220 Z" fill="url(#wavePurpleDeep)" opacity=".82"></path>
+<!-- Purple edge -->
+<path d="M0 136 C120 198 238 208 365 180 C490 152 585 96 710 104 C840 112 935 178 1065 178 C1205 178 1330 106 1440 50" fill="none" opacity=".82" stroke="#9b39df" stroke-width="3"></path>
+<!-- White lower transition -->
+<path d="M0 168 C130 218 245 218 370 196 C500 174 590 138 715 144 C845 150 940 198 1070 198 C1210 198 1330 150 1440 104 L1440 220 L0 220 Z" fill="#ffffff" opacity=".97"></path>
+</svg>
+<svg class="wave-mobile" preserveAspectRatio="none" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="mwBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e4ff" stop-opacity=".95"/><stop offset="1" stop-color="#c58cf5" stop-opacity=".55"/></linearGradient>
+<linearGradient id="mwMain" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45bea"/><stop offset=".5" stop-color="#8a2bd6"/><stop offset="1" stop-color="#6b20c7"/></linearGradient>
+<linearGradient id="mwDeep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7620c7" stop-opacity=".55"/><stop offset=".5" stop-color="#a12be0" stop-opacity=".8"/><stop offset="1" stop-color="#5a1aae" stop-opacity=".75"/></linearGradient>
+</defs>
+<path class="m-a" d="M-40 44 C30 20 110 18 190 38 S330 62 440 30 L440 130 L-40 130 Z" fill="url(#mwBack)"/>
+<path d="M-40 62 C30 40 115 38 195 58 S335 80 440 50 L440 130 L-40 130 Z" fill="url(#mwMain)" opacity=".9"/>
+<path d="M-40 62 C30 40 115 38 195 58 S335 80 440 50" fill="none" stroke="#f6e8ff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+<path class="m-b" d="M-40 80 C40 62 120 62 200 80 S340 96 440 72 L440 130 L-40 130 Z" fill="url(#mwDeep)"/>
+<path d="M-40 100 C50 88 130 90 210 100 S350 110 440 96 L440 130 L-40 130 Z" fill="#fff" opacity=".97"/>
+</svg>
+</div>
+</section>
+<!-- QUICK LINKS -->
+<div class="container">
+<div class="quick-links">
+<a class="quick-item" href="#solutions"><span class="quick-icon">✚</span>Medical Equipment<b>→</b></a>
+<a class="quick-item" href="#solutions"><span class="quick-icon">◈</span>Consumables<b>→</b></a>
+<a class="quick-item" href="#solutions"><span class="quick-icon">⚙</span>Spare Parts<b>→</b></a>
+<a class="quick-item" href="services.html"><span class="quick-icon">✚</span>Service Support<b>→</b></a>
+</div>
+</div>
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="container about-grid">
+<div class="about-visual reveal">
+<img alt="Modern hospital with advanced medical equipment" loading="lazy" src="assets/hero.png" style="object-position:34% center"/>
+<div class="visual-badge">
+<span>✦</span>
+<div><strong>Healthcare Technology</strong><small>Equipment and technical solutions</small></div>
+</div>
+</div>
+<div class="reveal">
+<div class="section-tag"><span class="pulse-dot"></span>WHO WE ARE</div>
+<h2>Supporting healthcare through <em>better technology</em></h2>
+<p>INNOMEDIX INNOVATIONS is focused on delivering dependable medical equipment, consumables, spare parts and biomedical support solutions. We work to help hospitals, clinics and diagnostic centres make informed healthcare technology decisions.</p>
+<div class="check-grid">
+<span>✓ Medical equipment</span><span>✓ Consumables supply</span><span>✓ Spare parts support</span><span>✓ Biomedical solutions</span>
+</div>
+<a class="text-link" href="about.html">Explore our solutions →</a>
+</div>
+</div>
+</section>
+<!-- PRODUCTS AND SOLUTIONS -->
+<section class="section solutions-section" id="solutions">
+<div class="container">
+<div class="section-head reveal">
+<div>
+<div class="section-tag"><span class="pulse-dot"></span>OUR SOLUTIONS</div>
+<h2>Reliable solutions for <em>modern healthcare</em></h2>
+</div>
+<p>Explore our medical equipment, consumables, accessories and spare parts solutions. Designed to support healthcare operations and equipment requirements.</p>
+</div>
+<div class="solution-grid">
+<article class="solution-card reveal">
+<div class="card-image"><img alt="Medical equipment" loading="lazy" src="https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&amp;fit=crop&amp;w=850&amp;q=85"/></div>
+<div class="card-content">
+<div class="card-icon">✚</div>
+<h3>Medical Equipment</h3>
+<p>Medical and diagnostic equipment solutions for hospitals, clinics and healthcare facilities.</p>
+<a href="products.html">Enquire now →</a>
+</div>
+</article>
+<article class="solution-card reveal">
+<div class="card-image"><img alt="Medical supplies and consumables" loading="lazy" src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&amp;fit=crop&amp;w=850&amp;q=85"/></div>
+<div class="card-content">
+<div class="card-icon">◈</div>
+<h3>Consumables &amp; Accessories</h3>
+<p>Essential medical consumables and accessories to support daily clinical workflows.</p>
+<a href="products.html">Enquire now →</a>
+</div>
+</article>
+<article class="solution-card reveal">
+<div class="card-image"><img alt="Medical equipment circuit board and spare components" loading="lazy" src="assets/spare-parts.jpg"/></div>
+<div class="card-content">
+<div class="card-icon">⚙</div>
+<h3>Spare Parts</h3>
+<p>Spare parts and components to support equipment maintenance, repairs and lifecycle requirements.</p>
+<a href="products.html">Enquire now →</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- COMMITMENT & INTERNATIONAL SOURCING -->
+<section class="commit sec" id="commitment">
+<div class="container split even" style="align-items:center">
+<div class="reveal">
+<div class="section-tag light"><span class="pulse-dot"></span>OUR COMMITMENT</div>
+<h2>Bridging healthcare needs and <em>technological innovation</em></h2>
+<p>We are committed to bridging the gap between healthcare needs and technological innovation by delivering quality-driven solutions, building trusted partnerships, and contributing to a smarter, safer, and more efficient healthcare ecosystem.</p>
+<a class="btn btn-white" href="contact.html">Talk to our team <span>→</span></a>
+</div>
+<div class="reveal reach">
+<span class="reach-label">International sourcing &amp; medical trading: trusted manufacturers and technology partners across</span>
+<div><strong>India</strong><i>✚</i></div>
+<div><strong>Europe</strong><i>✚</i></div>
+<div><strong>China</strong><i>✚</i></div>
+<div><strong>Other international markets</strong><i>✚</i></div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+<div class="footer-main">
+<div class="footer-brand">
+<a class="footer-logo" href="home.html"><img alt="INNOMEDIX INNOVATIONS" src="assets/logo.png"/></a>
+<p>Innovations for the future of healthcare. Dependable medical technology and practical biomedical support.</p>
+</div>
+<div>
+<h4>Explore</h4>
+<a href="about.html">About Us</a><a href="products.html">Products</a><a href="services.html">Services</a><a href="values.html">Our Values</a><a href="team.html">Our Team</a><a href="contact.html">Contact</a>
+</div>
+<div>
+<h4>Solutions</h4>
+<a href="products.html">Medical Equipment</a><a href="products.html">Consumables</a><a href="products.html">Spare Parts</a><a href="services.html">BIOSOFTEK</a>
+</div>
+<div>
+<h4>Get in Touch</h4>
+<a href="contact.html">Request a Quote</a><a href="contact.html">Service Enquiry</a><a href="contact.html">Software Demo</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> INNOMEDIX Innovations LLP. All rights reserved.</span>
+</div>
+</div>
+</footer>
+<button aria-label="Back to top" class="back-top">↑</button>
+<script>
+/* CONFIGURATION: add your verified business email, e.g. 'info@example.com' */
+const ENQUIRY_EMAIL = '';
+
+/* MOBILE NAVIGATION */
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav-links');
+if (menuButton && nav) {
+    menuButton.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            nav.classList.remove('open');
+            menuButton.setAttribute('aria-expanded', 'false');
+        });
+    });
+}
+
+
+/* EXTRA: stagger cards inside grids (runs BEFORE the reveal observer) */
+document.querySelectorAll('.solution-grid, .values-grid, .mission-grid, .service-list').forEach(group => {
+    group.querySelectorAll('.reveal, :scope > div').forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--d', (i * 0.12) + 's');
+        setTimeout(() => el.style.setProperty('--d', '0s'), 2500);
+    });
+});
+
+/* SCROLL REVEAL */
+if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+} else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+}
+
+/* BACK TO TOP + SHRINKING HEADER */
+const backTop = document.querySelector('.back-top');
+const header = document.querySelector('.site-header');
+window.addEventListener('scroll', () => {
+    if (backTop) backTop.classList.toggle('visible', window.scrollY > 500);
+    if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+if (backTop) {
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/* CURRENT YEAR */
+const yearElement = document.querySelector('#year');
+if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+/* EXTRA: count-up numbers in the BIOSOFTEK dashboard */
+function countUp(el, target, duration = 1400) {
+    const start = performance.now();
+    function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+}
+const dashArt = document.querySelector('.biosoftek-art');
+if (dashArt && 'IntersectionObserver' in window) {
+    const numbers = [];
+    dashArt.querySelectorAll('.dash-stats strong').forEach(c => {
+        const n = parseInt(c.textContent, 10);
+        if (!isNaN(n)) numbers.push([c, n]);
+    });
+    new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting) {
+            numbers.forEach(([el, n]) => countUp(el, n));
+            obs.disconnect();
+        }
+    }, { threshold: 0.4 }).observe(dashArt);
+}
+
+/* EXTRA: looping hero particles, floating crosses and ECG line */
+const heroEl = document.querySelector('.hero');
+if (heroEl) {
+    const layer = document.createElement('div');
+    layer.className = 'particles';
+    layer.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('i');
+        const size = 8 + Math.random() * 22;
+        dot.style.cssText =
+            `width:${size}px;height:${size}px;left:${Math.random() * 100}%;` +
+            `animation-duration:${9 + Math.random() * 10}s;` +
+            `animation-delay:${-Math.random() * 18}s`;
+        layer.appendChild(dot);
+    }
+    for (let i = 0; i < 7; i++) {
+        const cross = document.createElement('b');
+        cross.textContent = '✚';
+        cross.style.cssText =
+            `left:${5 + Math.random() * 90}%;top:${10 + Math.random() * 65}%;` +
+            `font-size:${16 + Math.random() * 20}px;` +
+            `animation-duration:${6 + Math.random() * 6}s;` +
+            `animation-delay:${-Math.random() * 8}s`;
+        layer.appendChild(cross);
+    }
+    heroEl.appendChild(layer);
+
+    const ecg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    ecg.setAttribute('class', 'ecg');
+    ecg.setAttribute('viewBox', '0 0 420 100');
+    ecg.setAttribute('aria-hidden', 'true');
+    ecg.innerHTML = '<path d="M0 55 H110 L130 55 L145 20 L165 90 L185 10 L205 55 H260 L275 40 L290 55 H420"/>';
+    heroEl.appendChild(ecg);
+}
+
+/* ENQUIRY FORM */
+const form = document.querySelector('#enquiry-form');
+if (form) {
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const status = document.querySelector('#form-status');
+        if (!ENQUIRY_EMAIL) {
+            status.textContent = 'Please configure ENQUIRY_EMAIL in the JavaScript section before using the form.';
+            status.style.color = '#8b20d1';
+            return;
+        }
+        const data = new FormData(form);
+        const subject = `INNOMEDIX Enquiry: ${data.get('type')}`;
+        const body =
+            `Name: ${data.get('name')}\n` +
+            `Email: ${data.get('email')}\n` +
+            `Organisation: ${data.get('organisation')}\n` +
+            `Enquiry: ${data.get('type')}\n\n` +
+            `Requirements:\n${data.get('message')}`;
+        window.location.href =
+            `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Your email application should open with your prepared enquiry. Please send it from there.';
+    });
+}
+</script>
+</body>
+</html>

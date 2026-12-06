@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="assets/logo-tab.png" rel="icon" type="image/png"/>
+<link href="assets/logo-tab.png" rel="apple-touch-icon"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#260746" name="theme-color"/>
+<meta content="Explore INNOMEDIX INNOVATIONS product categories: operation theatre, ICU, radiology, laboratory, dental, ophthalmology, consumables, spare parts and more." name="description"/>
+<title>Products | INNOMEDIX INNOVATIONS</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+/* BRAND COLORS */
+:root{--navy:#260746;--ink:#24143a;--purple:#8b20d1;--violet:#5720b5;--lavender:#c77aff;--light-purple:#f5edfc;--muted:#60677d;--light:#f8f6fc;--white:#fff}
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Outfit',sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+.container{width:min(1200px,calc(100% - 56px));margin:auto}
+/* HEADER */
+.site-header{height:90px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);box-shadow:0 3px 24px rgba(30,10,70,.07);backdrop-filter:blur(14px)}
+.nav-wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
+/* LOGO PLACEMENT */
+.brand{display:flex;align-items:center;flex-shrink:0;position:relative;padding-right:32px}
+.brand::after{content:"";position:absolute;right:0;top:50%;width:1px;height:38px;transform:translateY(-50%);background:linear-gradient(transparent,#d9cdea,transparent)}
+.brand img{height:68px;width:auto;max-width:260px;object-fit:contain;transition:height .3s ease,transform .3s ease}
+.brand:hover img{transform:scale(1.04)}
+.site-header.scrolled .brand img{height:54px}
+.nav-links{display:flex;align-items:center;gap:27px;margin:0 auto}
+.nav-links a{font-size:16px;font-weight:700;white-space:nowrap;position:relative;transition:color .2s}
+.nav-links a[href$="#biosoftek"]{font-size:14.5px;letter-spacing:.3px}
+.nav-links a:hover,.nav-links a.active{color:var(--purple)}
+.nav-links a.active::after{content:"";position:absolute;height:3px;background:var(--purple);bottom:-12px;left:0;right:0;border-radius:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:none;border-radius:50px;padding:15px 27px;font-size:14px;font-weight:700;white-space:nowrap;transition:.25s}
+.btn-primary{color:#fff;background:linear-gradient(110deg,#a32be0,#6120b7)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(115,0,200,.25)}
+.btn-outline{color:var(--navy);border:1.5px solid var(--purple);background:#fff}
+.btn-outline:hover{background:var(--light-purple)}
+.nav-cta{padding:14px 23px}
+.menu-toggle{display:none;background:transparent;border:0;padding:10px}
+.menu-toggle span{display:block;width:25px;height:2px;margin:5px 0;background:var(--navy)}
+/* HERO */
+.hero{min-height:660px;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:#f8fbff}
+.hero-photo{position:absolute;inset:0 0 0 30%;z-index:-3;background-image:url('assets/product.webp');background-size:cover;background-position:center}
+.hero-wash{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#fff 0%,#fff 24%,rgba(255,255,255,.93) 38%,rgba(255,255,255,.65) 52%,rgba(255,255,255,.05) 78%),linear-gradient(0deg,rgba(255,255,255,.85),transparent 35%)}
+.hero-inner{position:relative;z-index:2;padding:75px 0 170px}
+.hero-copy{max-width:650px}
+.eyebrow,.section-tag{display:flex;align-items:center;gap:10px;color:var(--purple);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:18px}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 5px rgba(139,32,209,.13)}
+.hero h1{font-size:clamp(48px,5.7vw,80px);line-height:1.04;letter-spacing:-2.8px;font-weight:800;margin-bottom:25px}
+.hero h1 span,.section h2 em{color:var(--purple);font-style:normal}
+.accent-line{height:6px;width:110px;border-radius:10px;background:linear-gradient(90deg,#8b20d1,#d58aff);margin-bottom:27px}
+.hero-copy>p{max-width:525px;color:#52566e;font-size:18px;line-height:1.75;font-weight:500}
+.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:30px 0}
+.play-icon{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--purple);border-radius:50%;color:var(--purple)}
+.hero-trust{display:flex;align-items:center;gap:12px;color:#5d627b;font-size:12px;font-weight:700}
+.trust-avatars{display:flex;padding-left:7px}
+.trust-avatars span{width:31px;height:31px;margin-left:-7px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#e7d9fb;color:var(--purple)}
+.trust-avatars span:nth-child(2){background:#f0e2ff}
+.trust-avatars span:nth-child(3){background:#d9c1f7}
+/* WAVES */
+.hero-wave{position:absolute;bottom:-1px;left:0;right:0;width:100%;height:290px;z-index:1;overflow:hidden;pointer-events:none}
+.hero-wave svg{display:block;width:100%;height:100%}
+/* QUICK LINKS */
+.quick-links{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0 35px;position:relative;z-index:2}
+.quick-item{display:flex;align-items:center;gap:13px;padding:12px 18px;border-right:1px solid #e2e1ec;font-weight:800;font-size:15px;transition:.2s}
+.quick-item:last-child{border:0}
+.quick-item:hover{color:var(--purple)}
+.quick-icon{height:57px;width:57px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;font-size:26px;color:var(--purple);background:#f0e3fc}
+.quick-item b{margin-left:auto;color:#b39fc9;font-size:19px}
+/* GENERAL SECTIONS */
+.section{padding:100px 0}
+.section h2,.contact-section h2{font-size:clamp(36px,3.6vw,52px);line-height:1.15;letter-spacing:-1.5px;margin-bottom:24px}
+.section p,.contact-section p{color:var(--muted);font-size:15px;line-height:1.8}
+.section-tag{margin-bottom:17px}
+.about-grid,.service-grid,.biosoftek-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+/* ABOUT */
+.about-visual{position:relative}
+.about-visual img{width:100%;height:460px;object-fit:cover;border-radius:25px}
+.visual-badge{position:absolute;right:-15px;bottom:25px;display:flex;gap:14px;align-items:center;padding:18px 23px;border-radius:16px;background:#fff;box-shadow:0 20px 60px rgba(16,19,67,.15)}
+.visual-badge>span{padding:10px;border-radius:13px;background:#eee1fb;color:var(--purple);font-size:26px}
+.visual-badge strong,.visual-badge small{display:block}
+.visual-badge small{color:var(--muted);margin-top:3px}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:27px 0}
+.check-grid span{font-size:13px;font-weight:700}
+.check-grid span::first-letter{color:var(--purple)}
+.text-link{display:inline-flex;gap:12px;color:var(--purple);font-weight:800;border-bottom:2px solid var(--purple);padding-bottom:7px}
+/* SOLUTIONS */
+.solutions-section{background:var(--light)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:50px;margin-bottom:35px}
+.section-head h2{max-width:570px;margin-bottom:0}
+.section-head>p{max-width:370px}
+.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.solution-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 25px rgba(28,28,75,.06);transition:transform .25s,box-shadow .25s}
+.solution-card:hover{transform:translateY(-8px);box-shadow:0 18px 45px rgba(21,21,71,.12)}
+.card-image{height:215px;overflow:hidden}
+.card-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.solution-card:hover .card-image img{transform:scale(1.06)}
+.card-content{padding:28px;position:relative}
+.card-icon{width:48px;height:48px;border-radius:12px;background:#f0e1ff;color:var(--purple);display:grid;place-items:center;font-size:25px;margin-top:-52px;margin-bottom:21px;position:relative;border:4px solid #fff;box-sizing:content-box}
+.card-content h3{font-size:22px;margin-bottom:12px}
+.card-content p{font-size:14px;min-height:80px}
+.card-content a{font-weight:800;font-size:13px;color:var(--purple)}
+/* SERVICES */
+.services-section{background:linear-gradient(125deg,#260746,#4b167e 62%,#7623bd);color:#fff;position:relative;overflow:hidden}
+.services-section::after{content:"";position:absolute;top:0;right:0;bottom:0;width:58%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 21v14M21 28h14' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");background-size:56px 56px;opacity:.07;-webkit-mask-image:linear-gradient(to left,#000 5%,transparent 95%);mask-image:linear-gradient(to left,#000 5%,transparent 95%)}
+.services-section>.container{position:relative;z-index:1}
+.services-section h2,.contact-section h2{color:#fff}
+.services-section h2 em{color:#d98aff}
+.services-section p,.contact-section p{color:#d5d0e9}
+.section-tag.light{color:#d79aff}
+.btn-white{background:#fff;color:#5b08af;margin-top:16px}
+.service-list>div{display:flex;gap:23px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.service-list>div:last-child{border:0}
+.service-list>div>span{color:#d17aff;font-family:Outfit;font-weight:800;font-size:25px}
+.service-list h3{font-size:21px;margin-bottom:6px}
+.service-list p{font-size:14px;margin-bottom:0}
+/* BIOSOFTEK */
+.biosoftek-art{min-height:420px;background:radial-gradient(circle at 48% 48%,#ead8ff,#f5f4ff 56%,#fff 75%);display:grid;place-items:center;position:relative;overflow:hidden}
+.orbit{position:absolute;border:1px dashed #bca6e5;border-radius:50%;width:370px;height:370px}
+.orbit-two{width:290px;height:290px}
+.dashboard{width:min(390px,90%);background:#21113d;border-radius:17px;padding:20px;color:#fff;transform:perspective(800px) rotateY(-10deg) rotateX(5deg);box-shadow:20px 30px 50px rgba(22,14,92,.3);z-index:2}
+.dash-top{display:flex;justify-content:space-between;font-size:12px;color:#d8b9ff;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.15)}
+.dash-body{padding:16px 3px}
+.dash-title{font-weight:800}
+.dash-title small{display:block;color:#a3a8ce;font-size:10px;margin-top:5px}
+.dash-stats{display:flex;gap:9px;margin-top:20px}
+.dash-stats div{background:#33234e;border:1px solid #51406d;border-radius:9px;padding:12px;flex:1}
+.dash-stats small{display:block;font-size:9px;color:#c9bddc}
+.dash-stats strong{font-size:25px;color:#d18aff}
+.bars{height:110px;display:flex;align-items:end;gap:13px;padding:15px 12px 0;margin-top:16px;background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:100% 25px}
+.bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(#d18aff,#6120b7)}
+.ai-chip{position:absolute;right:8%;top:7%;background:linear-gradient(140deg,#a32be0,#5500bf);color:#fff;padding:21px;border:5px solid #fff;box-shadow:0 10px 30px rgba(117,0,196,.3);border-radius:20px;font-size:23px;font-weight:800;z-index:3}
+.bio-wordmark{font-family:Outfit;font-size:30px;font-weight:800;color:#a34a13;margin-bottom:14px}
+.bio-pills{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}
+.bio-pills span{background:#f4e8ff;color:#6f19a6;padding:10px 13px;border-radius:30px;font-size:12px;font-weight:800}
+/* VALUES */
+.values-section{background:var(--light)}
+.center-head{text-align:center;max-width:650px;margin:0 auto 45px}
+.center-head .section-tag{justify-content:center}
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.value-card{background:#fff;border:1px solid #eeeaf6;border-radius:18px;padding:28px 23px}
+.value-card>span{width:53px;height:53px;display:grid;place-items:center;background:#f0e3fd;color:#8c00d5;border-radius:14px;font-size:29px;margin-bottom:21px}
+.value-card h3{font-size:20px;margin-bottom:12px}
+.value-card p{font-size:13px;margin-bottom:0}
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.mission-card{background:linear-gradient(125deg,#fff,#f5ecff);border:1px solid #eadcf7;padding:34px;border-radius:19px}
+.mission-card>span{color:var(--purple);font-weight:800;letter-spacing:2px;font-size:11px}
+.mission-card h3{font-size:25px;margin:15px 0}
+.mission-card p{font-size:14px;margin-bottom:0}
+/* CONTACT */
+.contact-section{padding:100px 0;background:linear-gradient(120deg,#260746,#4b167e)}
+.contact-grid{gap:70px}
+.contact-copy h2{font-size:clamp(37px,4vw,56px)}
+.contact-note{display:flex;gap:15px;color:#fff;margin-top:35px;align-items:center}
+.contact-note>span{font-size:25px;background:rgba(255,255,255,.14);padding:14px;border-radius:13px}
+.contact-note small{display:block;color:#d3c5e8;margin-top:5px}
+.contact-form{background:#fff;padding:35px;border-radius:24px;box-shadow:0 24px 60px rgba(9,6,33,.2)}
+.contact-form h3{font-size:27px;margin-bottom:8px}
+.contact-form>p{color:var(--muted);font-size:13px;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.contact-form label{display:block;font-weight:800;font-size:12px;margin-bottom:16px}
+.contact-form input,.contact-form select,.contact-form textarea{display:block;width:100%;border:1px solid #e1e2ee;border-radius:9px;padding:13px 12px;margin-top:8px;outline:none;color:var(--ink);background:#fff;font-weight:500;font-size:13px}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,32,209,.12)}
+.contact-form textarea{resize:vertical}
+.contact-form .btn{width:100%}
+.form-help{display:block;color:#777a8d;font-size:11px;line-height:1.6;margin-top:14px}
+/* FOOTER */
+.footer{background:#18072e;color:#fff;padding:60px 0 20px}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:35px}
+.footer-logo{display:inline-block;background:#fff;padding:12px 18px;border-radius:14px;margin-bottom:18px}
+.footer-logo img{height:62.6px;width:auto}
+.footer-brand p{font-size:13px;line-height:1.8;max-width:310px;color:#adb0cb}
+.footer h4{margin:12px 0 20px;font-size:16px}
+.footer-main>div:not(:first-child) a{display:block;color:#aeb1cb;font-size:13px;margin-bottom:13px}
+.footer a:hover{color:#d586ff}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;font-size:12px;color:#aeb1cb}
+/* BACK TO TOP */
+.back-top{position:fixed;right:24px;bottom:24px;width:43px;height:43px;border:0;border-radius:50%;background:linear-gradient(130deg,#b300e8,#5700c6);color:#fff;font-size:23px;z-index:20;box-shadow:0 8px 25px rgba(106,0,169,.3);opacity:0;transform:translateY(15px);pointer-events:none;transition:.25s}
+.back-top.visible{opacity:1;transform:none;pointer-events:auto}
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* =========================================
+   EXTRA ANIMATIONS
+========================================= */
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero-copy>*{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>:nth-child(1){animation-delay:.10s}
+.hero-copy>:nth-child(2){animation-delay:.25s}
+.hero-copy>:nth-child(3){animation-delay:.40s}
+.hero-copy>:nth-child(4){animation-delay:.55s}
+.hero-copy>:nth-child(5){animation-delay:.70s}
+.hero-copy>:nth-child(6){animation-delay:.85s}
+
+@keyframes growLine{from{width:0}to{width:110px}}
+.accent-line{animation:growLine .9s .45s cubic-bezier(.2,.7,.2,1) both}
+
+@keyframes slowZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-photo{animation:slowZoom 18s ease-in-out infinite alternate}
+
+.hero h1 span{background:linear-gradient(100deg,#080C3B 20%,#d58aff 50%,#8b20d1 80%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(139,32,209,.45)}100%{box-shadow:0 0 0 12px rgba(139,32,209,0)}}
+.pulse-dot{animation:pulseRing 1.8s ease-out infinite}
+
+@keyframes waveDriftA{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes waveDriftB{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.wave-a{animation:waveDriftA 7s ease-in-out infinite}
+.wave-b{animation:waveDriftB 9s ease-in-out infinite}
+
+.btn span{transition:transform .25s}
+.btn:hover span{transform:translateX(5px)}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.btn-primary:hover::after{left:130%;transition:left .7s ease}
+
+.quick-icon{transition:transform .3s,background .3s,color .3s}
+.quick-item:hover .quick-icon{transform:translateY(-5px) scale(1.08);background:var(--purple);color:#fff}
+.quick-item b{transition:transform .25s}
+.quick-item:hover b{transform:translateX(5px)}
+
+.card-icon{transition:transform .3s}
+.solution-card:hover .card-icon{transform:rotate(-8deg) scale(1.1)}
+.value-card{transition:transform .3s,box-shadow .3s,border-color .3s}
+.value-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(60,20,110,.12);border-color:#d9b8f5}
+
+.reveal{transition-delay:var(--d,0s)}
+.solution-card.is-visible{transition:transform .25s,box-shadow .25s}
+
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes spin{to{rotate:360deg}}
+.dashboard{animation:floaty 6s ease-in-out infinite}
+.ai-chip{animation:floaty 4.5s ease-in-out infinite reverse}
+.orbit{animation:spin 40s linear infinite}
+.orbit-two{animation-duration:28s;animation-direction:reverse}
+
+.bars i{transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.biosoftek-art.is-visible .bars i{transform:scaleY(1)}
+.bars i:nth-child(2){transition-delay:.1s}
+.bars i:nth-child(3){transition-delay:.2s}
+.bars i:nth-child(4){transition-delay:.3s}
+.bars i:nth-child(5){transition-delay:.4s}
+.bars i:nth-child(6){transition-delay:.5s}
+
+.services-section::after{animation:plusDrift 14s linear infinite}
+@keyframes plusDrift{to{background-position:56px 56px}}
+
+.site-header{transition:height .3s,box-shadow .3s}
+.site-header.scrolled{height:74px;box-shadow:0 6px 30px rgba(30,10,70,.12)}
+
+/* =========================================
+   CONSTANT LOOP ANIMATIONS
+========================================= */
+/* Hero: rising particles + drifting crosses (made by JS) */
+.particles{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+/* .particles i{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle,rgba(199,122,255,.55),rgba(139,32,209,.12));animation:rise linear infinite} */
+.particles b{position:absolute;color:rgba(32, 50, 209, 0.18);font-weight:800;animation:drift ease-in-out infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-760px) scale(1.2);opacity:0}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(22px,-30px) rotate(180deg)}}
+
+/* Hero: ECG heartbeat line drawing in a loop */
+.ecg{position:absolute;right:4%;top:22%;width:min(520px,45%);z-index:-1;pointer-events:none;opacity:.55}
+.ecg path{fill:none;stroke:#2035d1;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:ecgDraw 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(139,32,209,.5))}
+@keyframes ecgDraw{0%{stroke-dashoffset:420}60%{stroke-dashoffset:0}100%{stroke-dashoffset:-420}}
+
+/* Waves also sway sideways */
+.wave-a{animation:waveDriftA 7s ease-in-out infinite,waveSway 11s ease-in-out infinite}
+.wave-b{animation:waveDriftB 9s ease-in-out infinite,waveSway 13s ease-in-out infinite reverse}
+@keyframes waveSway{0%,100%{translate:-18px 0}50%{translate:18px 0}}
+
+/* Icons bob gently, staggered */
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.quick-icon{animation:bob 3.4s ease-in-out infinite}
+.quick-item:nth-child(2) .quick-icon{animation-delay:.4s}
+.quick-item:nth-child(3) .quick-icon{animation-delay:.8s}
+.quick-item:nth-child(4) .quick-icon{animation-delay:1.2s}
+.value-card>span{animation:bob 4s ease-in-out infinite}
+.value-card:nth-child(2)>span{animation-delay:.5s}
+.value-card:nth-child(3)>span{animation-delay:1s}
+.value-card:nth-child(4)>span{animation-delay:1.5s}
+.visual-badge{animation:bob 5s ease-in-out infinite}
+.play-icon{animation:pulseRing 2s ease-out infinite}
+
+/* Glowing pulses */
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(139,32,209,.4)}50%{box-shadow:0 0 0 14px rgba(139,32,209,0)}}
+/* Get a Quote button: no animation at all */
+.nav-cta{animation:none}
+.nav-cta::after{display:none}
+.nav-cta:hover{transform:none;box-shadow:none}
+.nav-cta:hover span{transform:none}
+.ai-chip{animation:floaty 4.5s ease-in-out infinite reverse,glowPulse 2.6s ease-in-out infinite}
+
+/* Dashboard bars keep breathing after they grow in */
+@keyframes barBreath{0%,100%{scale:1 1}50%{scale:1 .72}}
+.bars i{animation:barBreath 3s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.3s}
+.bars i:nth-child(3){animation-delay:.6s}
+.bars i:nth-child(4){animation-delay:.9s}
+.bars i:nth-child(5){animation-delay:1.2s}
+.bars i:nth-child(6){animation-delay:1.5s}
+
+/* Slowly shifting gradient backgrounds */
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.services-section{background-size:220% 220%;animation:gradShift 14s ease-in-out infinite}
+.contact-section{background-size:200% 200%;animation:gradShift 12s ease-in-out infinite}
+.btn-white{animation:glowPulse 3s ease-in-out infinite}
+
+/* RESPONSIVE - TABLET */
+@media (max-width:1120px){
+.nav-wrap{gap:18px}
+.brand{padding-right:20px}
+.brand img{height:58px;width:auto}
+.nav-links{gap:15px}
+.nav-links a{font-size:14px}
+.nav-links a[href$="#biosoftek"]{font-size:13px}
+.nav-cta{padding:12px 16px}
+.about-grid,.service-grid,.biosoftek-grid,.contact-grid{gap:45px}
+}
+/* RESPONSIVE - MOBILE NAV */
+@media (max-width:850px){
+.site-header,.site-header.scrolled{height:76px}
+.brand{padding-right:0}
+.brand::after{display:none}
+.brand img,.site-header.scrolled .brand img{height:50px;width:auto}
+.nav-links{margin:0}
+.menu-toggle{display:block;margin-left:auto}
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px 28px 26px;box-shadow:0 15px 20px rgba(11,11,64,.1);flex-direction:column;align-items:stretch;gap:0}
+.nav-links.open{display:flex}
+.nav-links a{font-size:17px;padding:12px}
+.nav-links a[href$="#biosoftek"]{font-size:15.5px}
+.nav-links a.active::after{display:none}
+.nav-cta{display:none}
+.hero{min-height:610px}
+.hero-photo{left:10%;opacity:.55}
+.hero-wash{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.94) 45%,rgba(255,255,255,.65) 100%)}
+.quick-links{grid-template-columns:repeat(2,1fr)}
+.quick-item:nth-child(2){border-right:0}
+.quick-item{padding:16px}
+.about-grid,.biosoftek-grid,.service-grid,.contact-grid{grid-template-columns:1fr}
+.about-visual img{height:380px}
+.section-head{display:block}
+.section-head>p{max-width:600px;margin-top:20px}
+.solution-grid{grid-template-columns:repeat(2,1fr)}
+.values-grid{grid-template-columns:repeat(2,1fr)}
+.footer-main{grid-template-columns:repeat(2,1fr)}
+.biosoftek-art{order:2}
+}
+/* RESPONSIVE - SMALL MOBILE */
+@media (max-width:560px){
+.container{width:min(100% - 36px,1200px)}
+.brand img,.site-header.scrolled .brand img{height:46px;width:auto}
+.hero{min-height:690px}
+.hero-inner{padding:65px 0 120px}
+.hero h1{font-size:48px;letter-spacing:-1.8px}
+.hero-copy>p{font-size:16px}
+.hero-photo{left:0;opacity:.28}
+.hero-actions{align-items:stretch}
+.hero-actions .btn{width:100%}
+.hero-wave{height:190px}
+.quick-links{padding-top:8px}
+.quick-item{padding:14px 5px;gap:8px;font-size:12px}
+.quick-icon{height:42px;width:42px;font-size:22px}
+.quick-item b{display:none}
+.section{padding:72px 0}
+.section h2,.contact-section h2{font-size:36px}
+.about-visual img{height:300px}
+.visual-badge{right:5px;bottom:12px;padding:12px}
+.solution-grid,.values-grid,.mission-grid{grid-template-columns:1fr}
+.card-content p{min-height:0}
+.form-row{grid-template-columns:1fr;gap:0}
+.contact-section{padding:70px 0}
+.contact-form{padding:24px}
+.footer-main{grid-template-columns:1fr 1fr;gap:20px}
+.footer-brand{grid-column:1/-1}
+.footer-bottom{flex-direction:column}
+.dashboard{transform:none}
+.ai-chip{right:0}
+.orbit{max-width:95%}
+}
+/* REDUCED MOTION (keep last) */
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+.reveal{opacity:1;transform:none}
+.bars i{transform:none}
+.particles,.ecg{display:none}
+}
+
+/* PRODUCTS PAGE */
+.prod-hero{min-height:330px;position:relative;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#f8f6fc,#eadcfa)}
+.prod-hero .hero-photo{inset:0 0 0 25%;animation:none}
+/* diagonal white foreground panel + vivid purple ribbons that cover the photo's left edge */
+.prod-hero .hero-wash{z-index:-1;background:#fff;clip-path:polygon(0 0,52% 0,40% 100%,0 100%)}
+.prod-hero::before,.prod-hero::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none}
+.prod-hero::before{background:linear-gradient(180deg,#e3c6fb,#c99af0);opacity:.85;clip-path:polygon(0 0,calc(52% + 58px) 0,calc(40% + 58px) 100%,0 100%)}
+.prod-hero::after{background:linear-gradient(180deg,#b45bea 0%,#8b20d1 55%,#5720b5 100%);box-shadow:0 0 30px rgba(139,32,209,.5);clip-path:polygon(0 0,calc(52% + 26px) 0,calc(40% + 26px) 100%,0 100%)}
+.prod-hero .hero-copy{padding:70px 0}
+.prod-hero h1{font-size:clamp(40px,4.6vw,60px);line-height:1.08;letter-spacing:-1.8px;font-weight:800;color:var(--navy);margin-bottom:18px}
+.prod-hero .accent-line{margin:22px 0 0;animation:none}
+.prod-hero .hero-copy>p{font-size:19px;max-width:470px;color:var(--ink)}
+.prod-hero .hero-copy>*{animation-name:riseIn}
+.cat-head{margin-bottom:35px}
+.cat-head h2{margin-bottom:0}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cat-card{display:block;background:linear-gradient(180deg,#fff,#f5effc);border-radius:18px;overflow:hidden;box-shadow:0 8px 25px rgba(28,28,75,.07);border:1px solid #eeeaf6;transition:transform .25s,box-shadow .25s}
+.cat-card:hover{transform:translateY(-8px);box-shadow:0 18px 45px rgba(60,20,110,.16)}
+.cat-img{height:170px;background:radial-gradient(circle at 50% 40%,#fff,#ece3f8);overflow:hidden;display:grid;place-items:center}
+.cat-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat-card:hover .cat-img img{transform:scale(1.07)}
+.cat-label{display:flex;align-items:center;gap:13px;padding:14px 16px}
+.cat-icon svg{width:21px;height:21px}
+.cat-icon{width:40px;height:40px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:linear-gradient(140deg,#a32be0,#5720b5);color:#fff;font-size:18px}
+.cat-label strong{font-family:Outfit;font-size:16px;line-height:1.25;color:var(--navy)}
+.cat-card:hover .cat-label strong{color:var(--purple)}
+.prod-features{display:grid;grid-template-columns:repeat(5,1fr);margin-top:45px;padding:22px 10px;background:linear-gradient(120deg,#f5effc,#ece3f8);border-radius:26px}
+.prod-features div{display:flex;align-items:center;gap:14px;padding:6px 18px;border-right:1px solid #d9cdea;font-weight:700;font-size:14px;color:var(--navy)}
+.prod-features div:last-child{border:0}
+.prod-features span{font-size:30px;color:var(--purple);flex-shrink:0}
+@media (max-width:1120px){.cat-grid{grid-template-columns:repeat(3,1fr)}.prod-features{grid-template-columns:repeat(3,1fr);row-gap:14px}.prod-features div:nth-child(3){border:0}}
+@media (max-width:1120px){.prod-hero .hero-wash{clip-path:polygon(0 0,62% 0,50% 100%,0 100%)}.prod-hero::before{clip-path:polygon(0 0,calc(62% + 58px) 0,calc(50% + 58px) 100%,0 100%)}.prod-hero::after{clip-path:polygon(0 0,calc(62% + 26px) 0,calc(50% + 26px) 100%,0 100%)}}
+@media (max-width:850px){.cat-grid{grid-template-columns:repeat(2,1fr)}.prod-hero .hero-photo{left:0;opacity:.45}.prod-hero .hero-wash{clip-path:none;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 60%,rgba(255,255,255,.7))}.prod-hero::before,.prod-hero::after{display:none}}
+@media (max-width:560px){.cat-grid{grid-template-columns:1fr}.cat-img{height:190px}.prod-features{grid-template-columns:1fr}.prod-features div{border:0}.prod-hero .hero-photo{left:0;opacity:.25}}
+</style>
+</head>
+<body>
+<header class="site-header" id="top">
+<div class="container nav-wrap">
+<a aria-label="INNOMEDIX homepage" class="brand" href="home.html">
+<img alt="INNOMEDIX INNOVATIONS" src="assets/logo.png"/>
+</a>
+<button aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
+<nav aria-label="Main navigation" class="nav-links"><a href="home.html">Home</a><a href="about.html">About Us</a><a class="active" href="products.html">Products</a><a href="services.html">Services</a><a href="values.html">Our Values</a><a href="team.html">Our Team</a><a href="contact.html">Contact</a></nav>
+<a class="btn btn-primary nav-cta" href="contact.html">Get a Quote <span>→</span></a>
+</div>
+</header>
+<main id="main">
+<!-- PRODUCTS BANNER -->
+<section class="hero prod-hero">
+<div class="hero-photo"></div>
+<div class="hero-wash"></div>
+<div class="container">
+<div class="hero-copy">
+<h1>Explore Our Products</h1>
+<p>A complete range of medical equipment, accessories, consumables and spare parts for modern healthcare facilities.</p>
+<div class="accent-line"></div>
+</div>
+</div>
+</section>
+<!-- PRODUCT CATEGORIES -->
+<section class="section" id="categories" style="padding-top:70px">
+<div class="container">
+<div class="cat-head reveal"><h2 style="font-size:clamp(30px,3vw,40px);color:var(--navy)">Product Categories</h2></div>
+<div class="cat-grid">
+<a aria-label="Enquire about Operation Theatre (OT)" class="cat-card reveal" href="contact.html?topic=Operation%20Theatre%20(OT)">
+<div class="cat-img"><img alt="Operation Theatre (OT)" loading="lazy" onerror="this.remove()" src="assets/products/operation-theatre.svg"/></div>
+<div class="cat-label"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(38 12 12)"><path d="M13.5 1.5C10.5 3.2 9 7 9.6 11.5h3.9z"/><path d="M9.6 11.5h3.9l.2 1.5H9.4z"/><rect x="9.6" y="13" width="3.9" height="9" rx="1.6"/></g></svg></span><strong>Operation Theatre (OT)</strong></div>
+</a>
+<a aria-label="Enquire about ICU &amp; Critical Care" class="cat-card reveal" href="contact.html?topic=ICU%20%26%20Critical%20Care">
+<div class="cat-img"><img alt="ICU &amp; Critical Care" loading="lazy" onerror="this.remove()" src="assets/products/icu-critical-care.svg"/></div>
+<div class="cat-label"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></span><strong>ICU &amp; Critical Care</strong></div>
+</a>
+<a aria-label="Enquire about Emergency &amp; Ambulance" class="cat-card reveal" href="contact.html?topic=Emergency%20%26%20Ambulance">
+<div class="cat-img"><img alt="Emergency &amp; Ambulance" loading="lazy" onerror="this.remove()" src="assets/products/emergency-ambulance.svg"/></div>
+<div class="cat-label"><span class="cat-icon">✚</span><strong>Emergency &amp; Ambulance</strong></div>
+</a>
+<a aria-label="Enquire about Radiology &amp; Imaging" class="cat-card reveal" href="contact.html?topic=Radiology%20%26%20Imaging">
+<div class="cat-img"><img alt="Radiology &amp; Imaging" loading="lazy" onerror="this.remove()" src="assets/products/radiology-imaging.svg"/></div>
+<div class="cat-label"><span class="cat-icon">☢</span><strong>Radiology &amp; Imaging</strong></div>
+</a>
+<a aria-label="Enquire about Laboratory &amp; Diagnostics" class="cat-card reveal" href="contact.html?topic=Laboratory%20%26%20Diagnostics">
+<div class="cat-img"><img alt="Laboratory &amp; Diagnostics" loading="lazy" onerror="this.remove()" src="assets/products/laboratory-diagnostics.svg"/></div>
+<div class="cat-label"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3h15"/><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M6 14h12"/></svg></span><strong>Laboratory &amp; Diagnostics</strong></div>
+</a>
+<a aria-label="Enquire about Blood Bank &amp; Transfusion" class="cat-card reveal" href="contact.html?topic=Blood%20Bank%20%26%20Transfusion">
+<div class="cat-img"><img alt="Blood Bank &amp; Transfusion" loading="lazy" onerror="this.remove()" src="assets/products/blood-bank.svg"/></div>
+<div class="cat-label"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><strong>Blood Bank &amp; Transfusion</strong></div>
+</a>
+<a aria-label="Enquire about IVF &amp; Reproductive Medicine" class="cat-card reveal" href="contact.html?topic=IVF%20%26%20Reproductive%20Medicine">
+<div class="cat-img"><img alt="IVF &amp; Reproductive Medicine" loading="lazy" onerror="this.remove()" src="assets/products/ivf-reproductive.jpg"/></div>
+<div class="cat-label"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2c0 5 10 5 10 10s-10 5-10 10"/><path d="M17 2c0 5-10 5-10 10s10 5 10 10"/><path d="M8.2 5.6h7.6"/><path d="M8.2 18.4h7.6"/><path d="M9.6 9h4.8" stroke-width="1.6"/><path d="M9.6 15h4.8" stroke-width="1.6"/></svg></span><strong>IVF &amp; Reproductive Medicine</strong></div>
+</a>
+<a aria-label="Enquire about Dental Solutions" class="cat-card reveal" href="contact.html?topic=Dental%20Solutions">
+<div class="cat-img"><img alt="Dental Solutions" loading="lazy" onerror="this.remove()" src="assets/products/dental-solutions.svg"/></div>
+<div class="cat-label"><span class="cat-icon">◡</span><strong>Dental Solutions</strong></div>
+</a>
+<a aria-label="Enquire about ENT &amp; Audiology" class="cat-card reveal" href="contact.html?topic=ENT%20%26%20Audiology">
+<div class="cat-img"><img alt="ENT &amp; Audiology" loading="lazy" onerror="this.remove()" src="assets/products/ent-audiology.svg"/></div>
+<div class="cat-label"><span class="cat-icon">◐</span><strong>ENT &amp; Audiology</strong></div>
+</a>
+<a aria-label="Enquire about Ophthalmology" class="cat-card reveal" href="contact.html?topic=Ophthalmology">
+<div class="cat-img"><img alt="Ophthalmology" loading="lazy" onerror="this.remove()" src="assets/products/ophthalmology.svg"/></div>
+<div class="cat-label"><span class="cat-icon">◉</span><strong>Ophthalmology</strong></div>
+</a>
+<a aria-label="Enquire about Hospital Furniture &amp; Nursing Care" class="cat-card reveal" href="contact.html?topic=Hospital%20Furniture%20%26%20Nursing%20Care">
+<div class="cat-img"><img alt="Hospital Furniture &amp; Nursing Care" loading="lazy" onerror="this.remove()" src="assets/products/hospital-furniture.svg"/></div>
+<div class="cat-label"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg></span><strong>Hospital Furniture &amp; Nursing Care</strong></div>
+</a>
+<a aria-label="Enquire about Consumables &amp; Disposables" class="cat-card reveal" href="contact.html?topic=Consumables%20%26%20Disposables">
+<div class="cat-img"><img alt="Consumables &amp; Disposables" loading="lazy" onerror="this.remove()" src="assets/products/consumables-disposables.svg"/></div>
+<div class="cat-label"><span class="cat-icon">◈</span><strong>Consumables &amp; Disposables</strong></div>
+</a>
+<a aria-label="Enquire about Patient Monitoring" class="cat-card reveal" href="contact.html?topic=Patient%20Monitoring">
+<div class="cat-img"><img alt="Patient Monitoring" loading="lazy" onerror="this.remove()" src="assets/products/patient-monitoring.svg"/></div>
+<div class="cat-label"><span class="cat-icon">∿</span><strong>Patient Monitoring</strong></div>
+</a>
+<a aria-label="Enquire about Sterilization &amp; CSSD" class="cat-card reveal" href="contact.html?topic=Sterilization%20%26%20CSSD">
+<div class="cat-img"><img alt="Sterilization &amp; CSSD" loading="lazy" onerror="this.remove()" src="assets/products/sterilization-cssd.svg"/></div>
+<div class="cat-label"><span class="cat-icon">≋</span><strong>Sterilization &amp; CSSD</strong></div>
+</a>
+<a aria-label="Enquire about Cold Chain &amp; Biobanking" class="cat-card reveal" href="contact.html?topic=Cold%20Chain%20%26%20Biobanking">
+<div class="cat-img"><img alt="Cold Chain &amp; Biobanking" loading="lazy" onerror="this.remove()" src="assets/products/cold-chain-biobanking.svg"/></div>
+<div class="cat-label"><span class="cat-icon">❄</span><strong>Cold Chain &amp; Biobanking</strong></div>
+</a>
+<a aria-label="Enquire about Accessories, Spares &amp; Batteries" class="cat-card reveal" href="contact.html?topic=Accessories,%20Spares%20%26%20Batteries">
+<div class="cat-img"><img alt="Accessories, Spares &amp; Batteries" loading="lazy" onerror="this.remove()" src="assets/products/accessories-spares-batteries.svg"/></div>
+<div class="cat-label"><span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><strong>Accessories, Spares &amp; Batteries</strong></div>
+</a>
+</div>
+<div class="prod-features reveal"><div><span>✪</span>Wide Product Range</div><div><span>◍</span>Trusted Global Brands</div><div><span>⚙</span>Genuine Accessories &amp; Spares</div><div><span>⛨</span>Quality &amp; Compliance</div><div><span>☊</span>After-Sales Support</div></div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer-main">
+<div class="footer-brand">
+<a class="footer-logo" href="home.html"><img alt="INNOMEDIX INNOVATIONS" src="assets/logo.png"/></a>
+<p>Innovations for the future of healthcare. Dependable medical technology and practical biomedical support.</p>
+</div>
+<div>
+<h4>Explore</h4>
+<a href="about.html">About Us</a><a href="products.html">Products</a><a href="services.html">Services</a><a href="values.html">Our Values</a><a href="team.html">Our Team</a><a href="contact.html">Contact</a>
+</div>
+<div>
+<h4>Solutions</h4>
+<a href="products.html">Medical Equipment</a><a href="products.html">Consumables</a><a href="products.html">Spare Parts</a><a href="services.html">BIOSOFTEK</a>
+</div>
+<div>
+<h4>Get in Touch</h4>
+<a href="contact.html">Request a Quote</a><a href="contact.html">Service Enquiry</a><a href="contact.html">Software Demo</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> INNOMEDIX Innovations LLP. All rights reserved.</span>
+</div>
+</div>
+</footer>
+<button aria-label="Back to top" class="back-top">↑</button>
+<script>
+const menuButton=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');
+if(menuButton&&nav){
+menuButton.addEventListener('click',()=>{const o=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(o));menuButton.setAttribute('aria-label',o?'Close menu':'Open menu')});
+nav.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
+}
+document.querySelectorAll('.cat-grid').forEach(g=>{
+g.querySelectorAll(':scope > *').forEach((el,i)=>{el.style.setProperty('--d',((i%4)*0.1)+'s');setTimeout(()=>el.style.setProperty('--d','0s'),2500)})});
+if('IntersectionObserver' in window){
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');ro.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('is-visible'))}
+const backTop=document.querySelector('.back-top'),header=document.querySelector('.site-header');
+window.addEventListener('scroll',()=>{if(backTop)backTop.classList.toggle('visible',window.scrollY>500);if(header)header.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+if(backTop)backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const y=document.querySelector('#year');if(y)y.textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
